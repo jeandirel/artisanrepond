@@ -1,0 +1,37 @@
+# ArtisanRépond — Worker de production (Cloudflare, gratuit au démarrage)
+name = "artisanrepond"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Rappels RDV + relances devis + rétention RGPD : toutes les heures.
+[triggers]
+crons = ["0 * * * *"]
+
+# Base de données D1 : créer avec `npx wrangler d1 create artisanrepond`
+# puis remplacer database_id ci-dessous par l'identifiant retourné.
+[[d1_databases]]
+binding = "DB"
+database_name = "artisanrepond"
+database_id = "REMPLACER_PAR_ID_D1"
+migrations_dir = "migrations"
+
+# Variables NON secrètes. Les secrets se renseignent avec `wrangler secret put`
+# (voir README) et ne doivent jamais être écrits ici.
+[vars]
+APP_BASE_URL = "https://api.artisanrepond.fr"
+WHATSAPP_API_VERSION = "v22.0"
+# WHATSAPP_PUBLIC_NUMBER = "33600000000"        # numéro central affiché aux clients (sans +)
+# WHATSAPP_TEMPLATE_REMINDER_24H = "rappel_rdv_24h"
+# WHATSAPP_TEMPLATE_REMINDER_2H = "rappel_rdv_2h"
+# WHATSAPP_TEMPLATE_QUOTE_FOLLOWUP = "relance_devis"
+# WHATSAPP_TEMPLATE_ARTISAN_ALERT = "alerte_nouvelle_demande"
+
+# Domaines personnalisés (à décommenter après avoir ajouté artisanrepond.fr
+# à Cloudflare et changé les nameservers chez Hostinger — voir README).
+# La page de présentation reste sur l'apex (Pages) ; le service vit sur api./app.
+# routes = [
+#   { pattern = "api.artisanrepond.fr", custom_domain = true },
+#   { pattern = "app.artisanrepond.fr", custom_domain = true },
+# ]
+
